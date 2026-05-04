@@ -1,0 +1,2437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OnlyBeaches — User Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #007bff;
+        --primary-dark: #0062cc;
+        --bg: #f8f9fa;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --shadow: 0 4px 18px rgba(15, 23, 42, 0.065);
+        --radius: 14px;
+        --radius-sm: 10px;
+        --max: 1200px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        overflow-x: hidden;
+      }
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+        font-size: 13px;
+      }
+
+      a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Main page band: 95% width (matches screenshots) */
+      .main-section-content {
+        width: 95%;
+        margin-left: auto;
+        margin-right: auto;
+        padding-bottom: 44px;
+      }
+
+      /* Full-viewport hero cover */
+      .hero-bleed {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        position: relative;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Dummy surfaces */
+      .dummy-cover {
+        height: 100%;
+        min-height: 210px;
+        background: linear-gradient(
+          175deg,
+          #22d3ee 0%,
+          #0284c7 38%,
+          #fef9c3 78%,
+          #fde68a 100%
+        );
+        position: relative;
+      }
+      .dummy-cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 35%,
+          rgba(255, 255, 255, 0.2)
+        );
+        pointer-events: none;
+      }
+      .dummy-avatar {
+        border-radius: 50%;
+        background: linear-gradient(145deg, #fce7f3, #ddd6fe 50%, #bae6fd);
+        width: 100%;
+        height: 100%;
+      }
+      .dummy-tile {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(160deg, #0c4a6e 0%, #38bdf8 55%, #fef08a);
+        position: relative;
+      }
+      .dummy-tile::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -18deg,
+          transparent,
+          transparent 10px,
+          rgba(255, 255, 255, 0.05) 10px,
+          rgba(255, 255, 255, 0.05) 11px
+        );
+      }
+      .dt-2 {
+        background: linear-gradient(160deg, #14532d, #4ade80 50%, #ecfccb);
+      }
+      .dt-3 {
+        background: linear-gradient(160deg, #4c1d95, #a78bfa 55%, #fce7f3);
+      }
+      .dt-4 {
+        background: linear-gradient(160deg, #9a3412, #fb923c 50%, #fef3c7);
+      }
+      .dummy-sq {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .ds-1 {
+        background: linear-gradient(135deg, #34d399, #059669);
+      }
+      .ds-2 {
+        background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+      }
+      .ds-3 {
+        background: linear-gradient(135deg, #f472b6, #be185d);
+      }
+      .ds-4 {
+        background: linear-gradient(135deg, #fbbf24, #b45309);
+      }
+      .ds-5 {
+        background: linear-gradient(135deg, #2dd4bf, #0f766e);
+      }
+      .ds-6 {
+        background: linear-gradient(135deg, #c084fc, #6b21a8);
+      }
+
+      /* Header */
+      .site-header {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .site-header__inner {
+        position: relative;
+        width: 95%;
+        margin: 0 auto;
+        padding: 12px 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 48px;
+      }
+      .header-tools {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        flex-shrink: 0;
+      }
+      .header-tools .search-wrap {
+        width: min(280px, 36vw);
+        flex-shrink: 1;
+        min-width: 140px;
+      }
+      @media (max-width: 520px) {
+        .header-tools .search-wrap {
+          min-width: 0;
+          width: 120px;
+        }
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--primary);
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .logo:hover {
+        opacity: 0.92;
+        text-decoration: none;
+      }
+      .nav-main {
+        display: none;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 20px;
+        font-weight: 500;
+        font-size: 14px;
+        color: #334155;
+        z-index: 5;
+      }
+      @media (min-width: 900px) {
+        .nav-main {
+          display: flex;
+        }
+      }
+      .nav-main a {
+        color: inherit;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .nav-main a:hover {
+        color: var(--primary);
+      }
+
+      .search-wrap {
+        display: block;
+        position: relative;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 10px 40px 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-family: inherit;
+        font-size: 13px;
+        background: #fff;
+      }
+      .search-wrap input::placeholder {
+        color: #9ca3af;
+      }
+      .search-wrap .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        pointer-events: none;
+        display: flex;
+      }
+
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        border: none;
+        background: #f3f4f6;
+        border-radius: 11px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: #374151;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .icon-btn:hover {
+        background: #e5e7eb;
+      }
+      .badge-count {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 5px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #fff;
+        background: #ef4444;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+      }
+      .avatar-sm {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        overflow: hidden;
+        flex-shrink: 0;
+        display: block;
+      }
+      .avatar-sm .dummy-avatar {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .avatar-menu {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font: inherit;
+        color: var(--muted);
+      }
+      .avatar-menu:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+        border-radius: 10px;
+      }
+
+      /* Hero: tall cover + white profile band overlapping (matches screenshot) */
+      .cover-block {
+        overflow: hidden;
+        position: relative;
+        height: clamp(260px, 44vh, 460px);
+      }
+      .cover-block--flush {
+        border-radius: 0;
+        height: clamp(280px, 46vh, 480px);
+      }
+      .cover-block--flush .dummy-cover {
+        min-height: 100%;
+        height: 100%;
+      }
+      .edit-cover {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 13px;
+        background: rgba(255, 255, 255, 0.92);
+        border: none;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #111827;
+        cursor: pointer;
+        font-family: inherit;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+      .hero-card {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: var(--radius);
+      }
+      .hero-card--overlap {
+        margin-top: clamp(-108px, -12vh, -68px);
+      }
+
+      .profile-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius);
+        padding: 16px 18px 18px;
+
+      }
+      .profile-cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 16px 20px;
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+      .avatar-lg-wrap {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        flex-shrink: 0;
+        margin-top: clamp(-66px, -8vh, -46px);
+      }
+      .avatar-lg-wrap .dummy-avatar {
+        border: 4px solid var(--card);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+      }
+      .cam-badge {
+        position: absolute;
+        bottom: 4px;
+        right: 4px;
+        width: 28px;
+        height: 28px;
+        background: var(--primary);
+        border-radius: 50%;
+        border: 3px solid var(--card);
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+
+      .profile-main {
+        flex: 1 1 240px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        padding-top: 2px;
+      }
+      .name-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+      }
+      .name-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+      }
+      .name-row h1 {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+      }
+      .name-toolbar .hero-btns {
+        margin-top: 0;
+        flex-shrink: 0;
+      }
+      .verified {
+        width: 20px;
+        height: 20px;
+        color: var(--primary);
+        flex-shrink: 0;
+      }
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 5px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .meta-line span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .bio {
+        margin-top: 10px;
+        max-width: 520px;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #374151;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .name-toolbar + .meta-line {
+        margin-top: 4px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 15px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+      .btn-outline {
+        background: var(--card);
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+      .btn-outline:hover {
+        background: #eff6ff;
+      }
+      .btn-ghost {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--border);
+        background: #f9fafb;
+        border-radius: 11px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+      }
+      .btn-ghost:hover {
+        background: #f3f4f6;
+      }
+
+      .stats-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .stats-primary,
+      .stats-social {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+      }
+      .stats-social {
+        margin-left: auto;
+        padding-left: 26px;
+        border-left: 1px solid var(--border);
+        gap: 10px 22px;
+      }
+      @media (max-width: 560px) {
+        .stats-social {
+          margin-left: 0;
+          padding-left: 0;
+          border-left: none;
+          width: 100%;
+        }
+      }
+      .stat-bit {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .stat-bit svg {
+        flex-shrink: 0;
+        color: var(--primary);
+        opacity: 0.9;
+      }
+      .stats-social > span {
+        color: var(--muted);
+      }
+      .stats-strip strong {
+        color: var(--text);
+      }
+
+      .reward-cards {
+        display: flex;
+        flex-direction: row;
+        flex: 1 1 100%;
+        gap: 12px;
+        align-items: stretch;
+        min-width: 0;
+      }
+      @media (min-width: 720px) {
+        .reward-cards {
+          flex: 1 1 340px;
+          max-width: 420px;
+        }
+      }
+      @media (max-width: 719px) {
+        .reward-cards {
+          flex-direction: column;
+        }
+      }
+      .hero-card .reward-card {
+        flex: 1;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 13px 14px 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+        display: flex;
+        flex-direction: column;
+      }
+      .reward-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .reward-card__head .info-ico {
+        width: 26px;
+        height: 26px;
+        border: none;
+        background: #eef2ff;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+        cursor: pointer;
+        padding: 0;
+      }
+      .reward-card__head .info-ico:hover {
+        background: #e0e7ff;
+      }
+      .reward-stat-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .reward-stat-line .coin-lg {
+        width: 32px;
+        height: 32px;
+        color: #ca8a04;
+        flex-shrink: 0;
+      }
+      .reward-stat-line .stat-num--big {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .stat-num-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+      }
+      .reward-stat-line .stat-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      .hex-badge {
+        width: 40px;
+        height: 35px;
+        flex-shrink: 0;
+        background: linear-gradient(
+          155deg,
+          #2563eb 0%,
+          #38bdf8 45%,
+          #0d9488 100%
+        );
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        display: grid;
+        place-items: center;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+      }
+      .hex-badge svg {
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+      }
+      .reward-stat-line--explorer .stat-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        line-height: 1.2;
+      }
+      .reward-stat-line--explorer .stat-num--level {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .reward-stat-line--explorer .stat-sub {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      .reward-next {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.35;
+      }
+      .reward-card .progress {
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 999px;
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .reward-card .progress--spaced {
+        margin-top: 10px;
+      }
+      .reward-card .progress span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--primary), #60a5fa);
+      }
+      .reward-card .progress.teal span {
+        background: linear-gradient(90deg, #22c55e, #4ade80);
+      }
+      .progress-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .progress-wrap .progress {
+        flex: 1;
+        margin-top: 0;
+        min-width: 0;
+      }
+      .bp-frac {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      /* Desktop: left block (~3fr) = row1 Saved (wider) + Trips, row2 Recent + Wishlists + Rewards; right = CTA full height */
+      .dashboard-grid {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+        align-items: stretch;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "saved"
+          "trips"
+          "cta"
+          "recent"
+          "wish"
+          "rewards";
+      }
+      @media (min-width: 1024px) {
+        .dashboard-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(
+              0,
+              1fr
+            ) minmax(260px, 304px);
+          grid-template-areas:
+            "saved saved trips cta"
+            "recent wish rewards cta";
+          align-items: stretch;
+        }
+      }
+      .dash-saved {
+        grid-area: saved;
+      }
+      .dash-trips {
+        grid-area: trips;
+      }
+      .dash-cta {
+        grid-area: cta;
+        width: 100%;
+        min-width: 0;
+      }
+      .dash-recent {
+        grid-area: recent;
+      }
+      .dash-wish {
+        grid-area: wish;
+      }
+      .dash-rewards {
+        grid-area: rewards;
+      }
+      .dashboard-grid > .card {
+        padding: 16px 18px 15px;
+        border: 1px solid rgba(226, 232, 240, 0.95);
+      }
+      @media (min-width: 1024px) {
+        .dashboard-grid > .card,
+        .dashboard-grid > .dash-cta {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          height: 100%;
+        }
+        /* Row 1 / row 2: absorb extra vertical space like the mock */
+        .dash-saved .dots {
+          margin-top: auto;
+          padding-top: 10px;
+        }
+        .dash-trips::after,
+        .dash-recent::after,
+        .dash-wish::after {
+          content: "";
+          flex: 1 1 auto;
+          min-height: 0;
+        }
+        .dash-rewards .rewards-foot {
+          margin-top: auto;
+          padding-top: 14px;
+        }
+        .dash-cta .cta-card {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          height: 100%;
+        }
+        .cta-card .perks {
+          margin-top: 20px;
+        }
+        .cta-card .cta-foot {
+          margin-top: 14px;
+        }
+        /* Stable beach strip height so row-1 tracks match screenshot proportions */
+        .dash-saved .beach-tile {
+          flex: 0 0 150px;
+          width: 150px;
+          height: 248px;
+          max-height: 248px;
+          aspect-ratio: unset;
+        }
+      }
+      .bottom-row {
+        display: grid;
+        gap: 14px;
+        margin-top: 14px;
+        align-items: stretch;
+      }
+      @media (min-width: 1024px) {
+        .bottom-row {
+          grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+          align-items: stretch;
+        }
+        .bottom-row > .card {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          height: 100%;
+        }
+        .bottom-row > .card .community-inner {
+          flex: 1 1 auto;
+          min-height: 0;
+          align-items: stretch;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 15px 16px 14px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .card-head h2 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .card-head--community {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px 14px;
+      }
+      .card-head-community__lead {
+        flex: 1 1 180px;
+        min-width: 0;
+      }
+      .card-head--community .card-sub {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .card-head--community > a {
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin-top: 1px;
+      }
+
+      .beach-carousel {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .beach-carousel::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      .beach-tile {
+        flex: 0 0 150px;
+        scroll-snap-align: start;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        aspect-ratio: 3/4;
+        max-height: 188px;
+        background: #0f172a;
+      }
+      .beach-tile .heart {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        z-index: 2;
+        width: 26px;
+        height: 26px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+      }
+      .beach-tile .cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 7px 7px 6px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+        color: #fff;
+      }
+      .beach-tile .cap strong {
+        font-size: 11px;
+        display: block;
+      }
+      .beach-tile .cap span {
+        font-size: 9px;
+        opacity: 0.95;
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 2px;
+      }
+      .dots span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #d1d5db;
+      }
+      .dots span.on {
+        background: var(--primary);
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 0;
+        border-top: 1px solid var(--border);
+      }
+      .activity-item:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+      .activity-main {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        min-width: 0;
+      }
+      .activity-when {
+        font-size: 11px;
+        color: var(--muted);
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .activity-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #eff6ff;
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+        flex-shrink: 0;
+      }
+      .activity-item h4 {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .activity-item .stars {
+        font-size: 11px;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .activity-item .stars-syms {
+        color: #eab308;
+        letter-spacing: 0.5px;
+      }
+      .activity-item .activity-main p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .community-inner {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        overflow-x: auto;
+        padding-top: 4px;
+        margin-top: 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      @media (min-width: 1024px) {
+        .community-inner {
+          overflow-x: visible;
+        }
+      }
+      .community-inner::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      .comm-chip {
+        flex: 1 1 0;
+        min-width: 148px;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 6px 12px 8px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        border-right: 1px solid var(--border);
+        font-size: 12px;
+      }
+      .comm-chip:first-child {
+        padding-left: 0;
+      }
+      .comm-chip:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+      .comm-av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .comm-body {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .comm-text {
+        font-size: 11px;
+        line-height: 1.42;
+        color: var(--text);
+      }
+      .comm-text strong {
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .comm-loc {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.35;
+      }
+      .comm-foot {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+        margin-top: 8px;
+      }
+      .comm-foot:has(.comm-rating) {
+        justify-content: space-between;
+      }
+      .comm-rating {
+        font-size: 10px;
+        font-weight: 700;
+        color: #ca8a04;
+        letter-spacing: 0.03em;
+      }
+      .comm-meta {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .trip {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 9px 10px;
+        background: #f9fafb;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        margin-bottom: 9px;
+      }
+      .trip:last-child {
+        margin-bottom: 0;
+      }
+      .trip .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .trip h3 {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .trip p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .trip-loc {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 10px;
+        background: #dbeafe;
+        color: var(--primary);
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+
+      .wish-row {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+        align-items: center;
+      }
+      .wish-row:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+      .wish-row .grow {
+        flex: 1;
+      }
+      .wish-row h3 {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .wish-row p {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .chev-r {
+        color: var(--muted);
+        display: flex;
+        flex-shrink: 0;
+      }
+
+      .discount-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 10px;
+        background: #f9fafb;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        margin-bottom: 9px;
+      }
+      .discount-row:last-child {
+        margin-bottom: 0;
+      }
+      .discount-row .dic {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fff;
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        color: var(--primary);
+        margin-top: 0;
+      }
+      .discount-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .discount-row h3 {
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+        line-height: 1.35;
+      }
+      .discount-pct {
+        color: var(--primary);
+        font-weight: 700;
+        margin-right: 6px;
+      }
+      .discount-row p {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .btn-xs {
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 8px;
+        background: #fff;
+        color: var(--primary);
+        border: 2px solid var(--primary);
+        cursor: pointer;
+        font-family: inherit;
+        flex-shrink: 0;
+        align-self: center;
+      }
+      .btn-xs:hover {
+        background: #eff6ff;
+      }
+      .rewards-foot {
+        margin-top: 12px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .cta-card {
+        background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
+        border: 1px solid #bfdbfe;
+        border-radius: var(--radius);
+        padding: 18px 16px 20px;
+        text-align: center;
+      }
+      .cta-card h2 {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: #1e3a5f;
+        line-height: 1.35;
+      }
+      .cta-sub {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 8px;
+        line-height: 1.4;
+        text-align: center;
+        font-weight: 500;
+      }
+      .cta-card .btn-wide {
+        margin-top: 12px;
+        width: 100%;
+        padding: 11px 12px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .cta-card .btn-wide svg {
+        flex-shrink: 0;
+        color: #fff;
+      }
+      .cta-card .btn-wide:hover {
+        background: var(--primary-dark);
+      }
+      .perks {
+        margin-top: 14px;
+        text-align: left;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid #93c5fd;
+        border-radius: 12px;
+        padding: 12px 14px 10px;
+      }
+      .perks h3 {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .perk {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        padding: 7px 0;
+        border-top: 1px solid rgba(147, 197, 253, 0.55);
+      }
+      .perk:first-of-type {
+        border-top: none;
+        padding-top: 0;
+      }
+      .perk .pi {
+        color: var(--primary);
+        display: flex;
+        flex-shrink: 0;
+      }
+      .cta-foot {
+        margin-top: 12px;
+        font-size: 12px;
+      }
+
+      .card.journey {
+        background: linear-gradient(
+          165deg,
+          #e0f2fe 0%,
+          #f0f9ff 42%,
+          #ecfeff 100%
+        );
+        border: 1px solid #bae6fd;
+        box-shadow: var(--shadow);
+        padding: 15px 16px 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .journey-palm {
+        position: absolute;
+        right: 2px;
+        bottom: 0;
+        width: 104px;
+        height: 104px;
+        opacity: 0.14;
+        color: #0369a1;
+        pointer-events: none;
+      }
+      .card.journey h2 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        position: relative;
+        z-index: 1;
+        color: #0f172a;
+      }
+      .journey-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 10px;
+        position: relative;
+        z-index: 1;
+      }
+      @media (min-width: 1024px) {
+        .journey-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 8px 10px;
+        }
+      }
+      .journey-item {
+        background: transparent;
+        border-radius: 0;
+        padding: 8px 4px 6px;
+        border: none;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .journey-item .ji {
+        color: var(--primary);
+        display: flex;
+        justify-content: center;
+      }
+      .journey-item .num {
+        font-size: 1.02rem;
+        font-weight: 700;
+        margin-top: 5px;
+        color: #0f172a;
+      }
+      .journey-item .lbl {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 2px;
+        line-height: 1.3;
+        max-width: 11em;
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: none"
+      aria-hidden="true"
+    >
+      <symbol id="i-wave" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M2 14c2.5-4 5.5-6 10-6s7.5 2 10 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+        <path
+          d="M2 18c2-3 5-5 10-5s8 2 10 5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity=".55"
+        />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none">
+        <circle
+          cx="10"
+          cy="10"
+          r="6.5"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M15 15l6 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M6 9a6 6 0 1112 0c0 7 3 7 3 7H3s3 0 3-7z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M10 20a2 2 0 004 0"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 21s7-4.35 7-11a7 7 0 10-14 0c0 6.65 7 11 7 11z"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <circle
+          cx="12"
+          cy="10"
+          r="2.5"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24" fill="none">
+        <rect
+          x="4"
+          y="5"
+          width="16"
+          height="16"
+          rx="2"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M8 3v4M16 3v4M4 11h16"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-cam" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 3L7 5H4v14h16V5h-3l-2-2H9zm3 13a4 4 0 100-8 4 4 0 000 8z" />
+      </symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4 20h4l10.5-10.5a2 2 0 000-2.8l-1.7-1.7a2 2 0 00-2.8 0L4 15.2V20z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M13 6l5 5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 15a3 3 0 100-6 3 3 0 000 6z"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82 1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24" fill="none">
+        <ellipse
+          cx="12"
+          cy="6"
+          rx="8"
+          ry="3"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+      <symbol id="i-palm" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 22V12M12 12c-2-4-6-6-10-6M12 12c2-4 6-6 10-6M12 12c0-5-2-9-5-11M12 12c0-5 2-9 5-11"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 21s-7-4.35-7-11a5 5 0 019.9-1 5 5 0 019.1 1c0 6.65-7 11-7 11z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M9 6l6 6-6 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4 15l4 4s-4-8-4-12a8 8 0 0116 0c0 4-4 12-4 12l4-4"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M9 19l-2 4 4-2"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 17.8 5.7 21l2.3-7-6-4.6h7.6L12 2z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-hotel" viewBox="0 0 24 24" fill="none">
+        <path d="M4 20V9l4-3h8l4 3v11" stroke="currentColor" stroke-width="2" />
+        <path d="M4 20h16M9 20v-5h6v5" stroke="currentColor" stroke-width="2" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+        <path
+          d="M3 12h18M12 3a15 15 0 000 18M12 3a15 15 0 010 18"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+      <symbol id="i-umbrella" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 3v1M12 4C7.5 4 4 7.5 4 12h16c0-4.5-3.5-8-8-8z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M12 14v6M9 21h6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4 8h5l2 2h9a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V10a2 2 0 012-2z"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+        <path
+          d="M12 16v-5M12 8h.01"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2L3 14h7l-1 8 11-13h-7l0-7z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M9 6h12M9 12h12M9 18h12M5 6h.01M5 12h.01M5 18h.01"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-chevron-d" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M6 9l6 6 6-6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="#">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            style="color: var(--primary)"
+          >
+            <use href="#i-wave" />
+          </svg>
+          OnlyBeaches
+        </a>
+        <nav class="nav-main" aria-label="Primary">
+          <a href="#">Explore</a>
+          <a href="#">Reels</a>
+          <a href="#">Beaches</a>
+          <a href="#">Plan</a>
+          <a href="#">Events</a>
+          <a href="#">Journal</a>
+        </nav>
+        <div class="header-tools">
+          <label class="search-wrap">
+            <span class="visually-hidden">Search beaches and destinations</span>
+            <input
+              type="search"
+              placeholder="Search beaches, destinations..."
+              autocomplete="off"
+            />
+            <span class="search-icon"
+              ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <use href="#i-search" /></svg
+            ></span>
+          </label>
+          <button type="button" class="icon-btn" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <use href="#i-bell" />
+            </svg>
+            <span class="badge-count">2</span>
+          </button>
+          <button
+            type="button"
+            class="avatar-menu"
+            aria-label="Account menu"
+            aria-haspopup="true"
+          >
+            <span class="avatar-sm" aria-hidden="true"
+              ><span class="dummy-avatar"></span
+            ></span>
+            <span class="chev-d" aria-hidden="true"
+              ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <use href="#i-chevron-d" /></svg
+            ></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-bleed">
+      <div class="cover-block cover-block--flush">
+        <div class="dummy-cover" aria-hidden="true"></div>
+        <button type="button" class="edit-cover">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+            <use href="#i-cam" />
+          </svg>
+          Edit Cover Photo
+        </button>
+      </div>
+    </div>
+
+    <div class="main-section-content">
+      <section class="hero-card hero-card--overlap" aria-labelledby="user-name">
+        <div class="profile-row ">
+          <div class="profile-cluster">
+            <div class="avatar-lg-wrap">
+              <div
+                class="dummy-avatar"
+                role="img"
+                aria-label="Sophia Martinez avatar placeholder"
+              ></div>
+              <span class="cam-badge"
+                ><svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <use href="#i-cam" /></svg
+              ></span>
+            </div>
+            <div class="profile-main">
+              <div class="name-toolbar">
+                <div class="name-row">
+                  <h1 id="user-name">Sophia Martinez</h1>
+                  <svg
+                    class="verified"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-label="Verified"
+                  >
+                    <path
+                      d="M12 2l2.9 2.2L18 3l.8 3.1L22 7l-2.2 2.9L21 12l-3.1.8L18 18l-2.9-2.2L12 22l-2.2-2.9L7 21l-.8-3.1L3 12l2.2-2.9L3 7l3.1-.8L7 3l2.9 2.2zM10.5 15.5l6-6-1.5-1.5-4.5 4.5-2.25-2.25L6.75 12l3.75 3.5z"
+                    />
+                  </svg>
+                </div>
+                <div class="hero-btns">
+                  <button type="button" class="btn btn-outline">
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <use href="#i-pencil" />
+                    </svg>
+                    Edit Profile
+                  </button>
+                  <button type="button" class="btn-ghost" aria-label="Settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <use href="#i-gear" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="meta-line">
+                <span>@sophiatravels</span>
+                <span
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-pin" />
+                  </svg>
+                  Bali, Indonesia</span
+                >
+                <span
+                  ><svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-cal" />
+                  </svg>
+                  Joined May 2023</span
+                >
+              </div>
+              <p class="bio">
+                Beach lover, sunset chaser, and adventure seeker. Collecting
+                waves &amp; memories from around the world. 🌴
+              </p>
+              <div class="stats-strip">
+                <div class="stats-primary">
+                  <span class="stat-bit"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <use href="#i-heart" /></svg
+                    ><strong>23</strong> Saved Beaches</span
+                  >
+                  <span class="stat-bit"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <use href="#i-bolt" /></svg
+                    ><strong>4</strong> Trips Planned</span
+                  >
+                  <span class="stat-bit"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <use href="#i-star" /></svg
+                    ><strong>18</strong> Reviews</span
+                  >
+                  <span class="stat-bit"
+                    ><svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                    >
+                      <use href="#i-list" /></svg
+                    ><strong>6</strong> Lists</span
+                  >
+                </div>
+                <div class="stats-social">
+                  <span><strong>124</strong> Followers</span>
+                  <span><strong>87</strong> Following</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="profile-row ">
+          <div class="reward-cards" aria-label="Points and level">
+            <div class="reward-card">
+              <div class="reward-card__head">
+                <span>Beach Points</span>
+                <button
+                  type="button"
+                  class="info-ico"
+                  aria-label="About Beach Points"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-info" />
+                  </svg>
+                </button>
+              </div>
+              <div class="reward-stat-line">
+                <svg
+                  class="coin-lg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <use href="#i-coin" />
+                </svg>
+                <span class="stat-num-group">
+                  <strong class="stat-num stat-num--big">2,450</strong>
+                  <span class="stat-label">Beach Points</span>
+                </span>
+              </div>
+              <p class="reward-next">Next reward at 3,000 pts</p>
+              <div class="progress-wrap">
+                <div class="progress"><span style="width: 82%"></span></div>
+                <span class="bp-frac">2,450 / 3,000</span>
+              </div>
+            </div>
+            <div class="reward-card">
+              <div class="reward-card__head"><span>Explorer Level</span></div>
+              <div class="reward-stat-line reward-stat-line--explorer">
+                <div class="hex-badge" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-palm" />
+                  </svg>
+                </div>
+                <div class="stat-stack">
+                  <strong class="stat-num stat-num--level">Level 3</strong>
+                  <span class="stat-sub">Beach Explorer</span>
+                </div>
+              </div>
+              <p class="reward-next">220 pts to Level 4</p>
+              <div class="progress teal progress--spaced">
+                <span style="width: 68%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </section>
+
+      <div class="dashboard-grid">
+        <article class="card dash-saved">
+          <div class="card-head">
+            <h2>Saved Beaches</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="beach-carousel">
+            <div class="beach-tile">
+              <div class="dummy-tile" aria-hidden="true"></div>
+              <button type="button" class="heart" aria-label="Save">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-heart" />
+                </svg>
+              </button>
+              <div class="cap">
+                <strong>Nacpan Beach</strong><span>Palawan, Philippines</span>
+              </div>
+            </div>
+            <div class="beach-tile">
+              <div class="dummy-tile dt-2" aria-hidden="true"></div>
+              <button type="button" class="heart" aria-label="Save">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-heart" />
+                </svg>
+              </button>
+              <div class="cap">
+                <strong>Whitehaven Beach</strong><span>Whitsunday Island</span>
+              </div>
+            </div>
+            <div class="beach-tile">
+              <div class="dummy-tile dt-3" aria-hidden="true"></div>
+              <button type="button" class="heart" aria-label="Save">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-heart" />
+                </svg>
+              </button>
+              <div class="cap">
+                <strong>Hidden Beach</strong><span>El Nido, Philippines</span>
+              </div>
+            </div>
+            <div class="beach-tile">
+              <div class="dummy-tile dt-4" aria-hidden="true"></div>
+              <button type="button" class="heart" aria-label="Save">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-heart" />
+                </svg>
+              </button>
+              <div class="cap">
+                <strong>Matira Beach</strong><span>Bora Bora</span>
+              </div>
+            </div>
+          </div>
+          <div class="dots" aria-hidden="true">
+            <span class="on"></span><span></span><span></span><span></span
+            ><span></span>
+          </div>
+        </article>
+
+        <article class="card dash-trips">
+          <div class="card-head">
+            <h2>Upcoming Trips</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="trip">
+            <div class="dummy-sq ds-1" aria-hidden="true"></div>
+            <div class="grow">
+              <h3>Bali Getaway</h3>
+              <p class="trip-loc">Bali, Indonesia</p>
+              <p>Jun 12 – Jun 19, 2025</p>
+            </div>
+            <span class="pill">In 18 days</span>
+          </div>
+          <div class="trip">
+            <div class="dummy-sq ds-2" aria-hidden="true"></div>
+            <div class="grow">
+              <h3>Maldives Escape</h3>
+              <p class="trip-loc">North Malé Atoll</p>
+              <p>Jul 8 – Jul 15, 2025</p>
+            </div>
+            <span class="pill">In 44 days</span>
+          </div>
+          <div class="trip">
+            <div class="dummy-sq ds-3" aria-hidden="true"></div>
+            <div class="grow">
+              <h3>Thailand Adventure</h3>
+              <p class="trip-loc">Phuket &amp; Krabi</p>
+              <p>Aug 3 – Aug 10, 2025</p>
+            </div>
+            <span class="pill">In 70 days</span>
+          </div>
+        </article>
+
+        <div class="dash-cta">
+          <div class="cta-card">
+            <h2>Ready to Promote Beaches &amp; Start Earning?</h2>
+            <button type="button" class="btn-wide">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <use href="#i-rocket" />
+              </svg>
+              Become an Influencer
+            </button>
+            <p class="cta-sub">It&#39;s free to apply · Takes 2 minutes</p>
+            <div class="perks">
+              <h3>Creator Perks You&#39;ll Unlock</h3>
+              <div class="perk">
+                <span class="pi"
+                  ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-hotel" /></svg
+                ></span>
+                Earn Extra Hotel Discounts
+              </div>
+              <div class="perk">
+                <span class="pi"
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"
+                    /></svg
+                ></span>
+                Unlock Promo Tools
+              </div>
+              <div class="perk">
+                <span class="pi"
+                  ><svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="4" y="5" width="16" height="14" rx="2" />
+                    <path d="M10 9v6l5-3-5-3z" fill="currentColor" /></svg
+                ></span>
+                Post Reels &amp; Inspire Travelers
+              </div>
+              <div class="perk">
+                <span class="pi"
+                  ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-star" /></svg
+                ></span>
+                Earn Badges &amp; Recognition
+              </div>
+              <div class="perk">
+                <span class="pi"
+                  ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <use href="#i-globe" /></svg
+                ></span>
+                Access Partner Deals
+              </div>
+            </div>
+            <p class="cta-foot">
+              <a href="#">Learn more about our Creator Program →</a>
+            </p>
+          </div>
+        </div>
+
+        <article class="card dash-recent">
+          <div class="card-head">
+            <h2>Recent Activity</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-star" />
+                </svg>
+              </div>
+              <div>
+                <h4>Reviewed Nacpan Beach</h4>
+                <div class="stars">
+                  <span>5</span>
+                  <span class="stars-syms" aria-hidden="true">★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <span class="activity-when">2d ago</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-heart" />
+                </svg>
+              </div>
+              <div>
+                <h4>Added Whitehaven Beach</h4>
+              </div>
+            </div>
+            <span class="activity-when">5d ago</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-icon">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M10 2h4l2 4h5a2 2 0 012 2v12H3V8a2 2 0 012-2h5l2-4z"
+                  />
+                  <path d="M12 11v6M9 14h6" />
+                </svg>
+              </div>
+              <div>
+                <h4>Planned a trip to Bali</h4>
+              </div>
+            </div>
+            <span class="activity-when">1w ago</span>
+          </div>
+          <div class="activity-item">
+            <div class="activity-main">
+              <div class="activity-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-folder" />
+                </svg>
+              </div>
+              <div>
+                <h4>Created “Summer Escapes” wishlist</h4>
+              </div>
+            </div>
+            <span class="activity-when">2w ago</span>
+          </div>
+        </article>
+
+        <article class="card dash-wish">
+          <div class="card-head">
+            <h2>Wishlists</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="wish-row">
+            <div
+              class="dummy-sq ds-4"
+              style="width: 40px; height: 40px"
+              aria-hidden="true"
+            ></div>
+            <div class="grow">
+              <h3>Tropical Getaway</h3>
+              <p>12 beaches</p>
+            </div>
+            <span class="chev-r"
+              ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <use href="#i-chevron-r" /></svg
+            ></span>
+          </div>
+          <div class="wish-row">
+            <div
+              class="dummy-sq ds-5"
+              style="width: 40px; height: 40px"
+              aria-hidden="true"
+            ></div>
+            <div class="grow">
+              <h3>Surfing Destinations</h3>
+              <p>8 beaches</p>
+            </div>
+            <span class="chev-r"
+              ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <use href="#i-chevron-r" /></svg
+            ></span>
+          </div>
+          <div class="wish-row">
+            <div
+              class="dummy-sq ds-6"
+              style="width: 40px; height: 40px"
+              aria-hidden="true"
+            ></div>
+            <div class="grow">
+              <h3>Bucket List Beaches</h3>
+              <p>15 beaches</p>
+            </div>
+            <span class="chev-r"
+              ><svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <use href="#i-chevron-r" /></svg
+            ></span>
+          </div>
+        </article>
+
+        <article class="card dash-rewards">
+          <div class="card-head">
+            <h2>Rewards &amp; Discounts</h2>
+            <a href="#">View all</a>
+          </div>
+          <div class="discount-row">
+            <span class="dic"
+              ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <use href="#i-hotel" /></svg
+            ></span>
+            <div class="discount-body">
+              <h3>
+                <span class="discount-pct">15% OFF</span>Hilton Maldives
+                Amingiri
+              </h3>
+              <p>Valid through Sep 30, 2026</p>
+            </div>
+            <button type="button" class="btn-xs">View Code</button>
+          </div>
+          <div class="discount-row">
+            <span class="dic"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="8" r="3" />
+                <path d="M6 20l1.5-6a4 4 0 019 0L18 20" /></svg
+            ></span>
+            <div class="discount-body">
+              <h3>
+                <span class="discount-pct">10% OFF</span>Rip Curl Surf Rentals
+              </h3>
+              <p>Select coastal locations</p>
+            </div>
+            <button type="button" class="btn-xs">View Code</button>
+          </div>
+          <div class="discount-row">
+            <span class="dic"
+              ><svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 12h16M12 4v16" /></svg
+            ></span>
+            <div class="discount-body">
+              <h3>
+                <span class="discount-pct">20% OFF</span>FINNS Beach Club Bali
+              </h3>
+              <p>Weekends through Aug 2026</p>
+            </div>
+            <button type="button" class="btn-xs">View Code</button>
+          </div>
+          <p class="rewards-foot">
+            <a href="#">See all rewards &amp; offers →</a>
+          </p>
+        </article>
+      </div>
+
+      <div class="bottom-row">
+        <article class="card">
+          <div class="card-head card-head--community">
+            <div class="card-head-community__lead">
+              <h2>Community Activity</h2>
+              <span class="card-sub"
+                >See what&#39;s happening in the OnlyBeaches community.</span
+              >
+            </div>
+            <a href="#">View all</a>
+          </div>
+          <div class="community-inner">
+            <div class="comm-chip">
+              <div class="comm-av">
+                <div
+                  class="dummy-avatar"
+                  style="background: linear-gradient(135deg, #93c5fd, #6366f1)"
+                ></div>
+              </div>
+              <div class="comm-body">
+                <p class="comm-text">
+                  <strong>Mike D.</strong> reviewed
+                  <strong>Kelingking Beach</strong>
+                </p>
+                <p class="comm-loc">Nusa Penida, Indonesia</p>
+                <div class="comm-foot">
+                  <span class="comm-rating" aria-label="5 out of 5 stars"
+                    >5 ★</span
+                  >
+                  <span class="comm-meta">3h ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="comm-chip">
+              <div class="comm-av">
+                <div
+                  class="dummy-avatar"
+                  style="background: linear-gradient(135deg, #fca5a5, #db2777)"
+                ></div>
+              </div>
+              <div class="comm-body">
+                <p class="comm-text">
+                  <strong>Laura V.</strong> added a photo at
+                  <strong>Matira Beach</strong>
+                </p>
+                <p class="comm-loc">Bora Bora, French Polynesia</p>
+                <div class="comm-foot">
+                  <span class="comm-meta">6h ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="comm-chip">
+              <div class="comm-av">
+                <div
+                  class="dummy-avatar"
+                  style="background: linear-gradient(135deg, #fde68a, #d97706)"
+                ></div>
+              </div>
+              <div class="comm-body">
+                <p class="comm-text">
+                  <strong>Alex T.</strong> created a trip to
+                  <strong>Phuket, Thailand</strong>
+                </p>
+                <p class="comm-loc">Jul 20 – Jul 27, 2025</p>
+                <div class="comm-foot">
+                  <span class="comm-meta">9h ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="comm-chip">
+              <div class="comm-av">
+                <div
+                  class="dummy-avatar"
+                  style="
+                    background: linear-gradient(
+                      160deg,
+                      #fbcfe8,
+                      #f472b6 45%,
+                      #fda4af 75%
+                    );
+                  "
+                ></div>
+              </div>
+              <div class="comm-body">
+                <p class="comm-text">
+                  <strong>Emma S.</strong> saved <strong>Pink Beach</strong>
+                </p>
+                <p class="comm-loc">Komodo, Indonesia</p>
+                <div class="comm-foot">
+                  <span class="comm-meta">12h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card journey">
+          <svg
+            class="journey-palm"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <use href="#i-palm" />
+          </svg>
+          <h2>Your Journey So Far</h2>
+          <div class="journey-grid">
+            <div class="journey-item">
+              <span class="ji"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-globe" /></svg
+              ></span>
+              <div class="num">8</div>
+              <div class="lbl">Countries Explored</div>
+            </div>
+            <div class="journey-item">
+              <span class="ji"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-umbrella" /></svg
+              ></span>
+              <div class="num">17</div>
+              <div class="lbl">Beaches Visited</div>
+            </div>
+            <div class="journey-item">
+              <span class="ji"
+                ><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <use href="#i-cal" /></svg
+              ></span>
+              <div class="num">36</div>
+              <div class="lbl">Days by the Ocean</div>
+            </div>
+            <div class="journey-item">
+              <span class="ji"
+                ><svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <circle cx="12" cy="12" r="3" /></svg
+              ></span>
+              <div class="num">2.1k</div>
+              <div class="lbl">Photos Captured</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </body>
+</html>
